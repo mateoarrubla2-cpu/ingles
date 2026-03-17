@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EngageEnglish - Quiz</title>
+    <link rel="stylesheet" href="style_new.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <h2>Navegación</h2>
+        <ul>
+            <li><a href="index.html" title="Volver al dashboard">Dashboard</a></li>
+            <li><a href="#" onclick="showSection('quiz')">Quiz</a></li>
+            <li><a href="#" onclick="showSection('estadisticas')">Estadísticas</a></li>
+            <li><a href="#" onclick="showSection('ayuda')">Ayuda</a></li>
+        </ul>
+    </aside>
+
+    <div class="main-content">
+        <header>
+            <h1>Quiz Interactivo</h1>
+            <div id="user-profile">
+                <span id="user-rank">Rango: --</span>
+                <span id="user-points">Puntos: --</span>
+                <span id="timer">Tiempo: 05:00</span>
+            </div>
+        </header>
+
+        <main>
+            <section id="quiz" style="display: block;">
+                <div id="question-container">
+                    <h2 id="quiz-title">Cargando el quiz...</h2>
+                    <p id="question">Esperando pregunta...</p>
+
+                    <div id="options"></div>
+
+                    <div id="feedback" aria-live="polite" style="display:none;"></div>
+
+                    <button id="next-btn" style="display:none;">Siguiente pregunta</button>
+                </div>
+            </section>
+
+            <section id="results" style="display: none;">
+                <div id="results" class="results-card">
+                    <h2>Resultados del Quiz</h2>
+                    <p id="score">Puntuación: 0</p>
+                    <p id="completion">Has contestado <span id="correct-count">0</span> de <span id="total-questions">0</span> correctamente.</p>
+                    <button onclick="location.href='index.html'">Volver al Dashboard</button>
+                    <button onclick="location.reload()">Reintentar Quiz</button>
+                </div>
+            </section>
+
+            <section id="estadisticas" style="display:none;">
+                <h2>Resumen rápido</h2>
+                <p>Esta sección mostrará tu progreso y logros acumulados.</p>
+            </section>
+
+            <section id="ayuda" style="display:none;">
+                <h2>Consejos para el Quiz</h2>
+                <ul>
+                    <li>Lee cada pregunta con calma.</li>
+                    <li>Usa la retroalimentación inmediata para aprender al momento.</li>
+                    <li>Completa todos los módulos para desbloquear logros.</li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

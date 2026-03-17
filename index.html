@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EngageEnglish - Dashboard</title>
+    <link rel="stylesheet" href="style_new.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <h2>Navegación</h2>
+        <ul>
+            <li><a href="#" onclick="showSection('progress')">Progreso</a></li>
+            <li><a href="#" onclick="showSection('modules')">Módulos</a></li>
+            <li><a href="#" onclick="showSection('achievements')">Logros</a></li>
+            <li><a href="#" onclick="showProfile()">Perfil</a></li>
+        </ul>
+    </aside>
+    <div class="main-content">
+        <header>
+            <h1>English</h1>
+            <div id="user-profile">
+                <span id="user-rank">Rango: Beginner Learner</span>
+                <span id="user-points">Puntos: 0</span>
+            </div>
+        </header>
+        <main>
+            <section id="progress">
+                <h2>Tu Progreso</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="overall-progress" style="width: 0%;">0%</div>
+                </div>
+                <p>Progreso General</p>
+            </section>
+            <section id="modules">
+                <h2>Módulos Disponibles</h2>
+                <div class="module" data-module="grammar-conditionals">
+                    <h3>Gramática: Condicionales</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="conditionals-progress" style="width: 0%;">0%</div>
+                    </div>
+                    <button onclick="startQuiz('conditionals')">Empezar Quiz</button>
+                </div>
+                <div class="module" data-module="grammar-modals">
+                    <h3>Gramática: Modales</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="modals-progress" style="width: 0%;">0%</div>
+                    </div>
+                    <button onclick="startQuiz('modals')">Empezar Quiz</button>
+                </div>
+                <div class="module" data-module="vocab-animals">
+                    <h3>Vocabulario: Animales</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="animals-progress" style="width: 0%;">0%</div>
+                    </div>
+                    <button onclick="startQuiz('animals')">Empezar Quiz</button>
+                </div>
+                <div class="module" data-module="vocab-tech">
+                    <h3>Vocabulario: Tecnología</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="tech-progress" style="width: 0%;">0%</div>
+                    </div>
+                    <button onclick="startQuiz('tech')">Empezar Quiz</button>
+                </div>
+            </section>
+            <section id="exam-section">
+                <h2>Examen de Rango</h2>
+                <p id="exam-info">Completa al menos 80% en cada módulo para desbloquear el examen.</p>
+                <button id="exam-start-btn" onclick="startQuiz('exam')" disabled>Presentar examen para subir de rango</button>
+            </section>
+            <section id="achievements">
+                <h2>Logros</h2>
+                <div id="achievements-list">
+                    <!-- Logros se cargarán aquí -->
+                </div>
+            </section>
+            <section id="profile" style="display: none;">
+                <h2>Perfil de Usuario</h2>
+                <p><strong>Nombre:</strong> Usuario Anónimo</p>
+                <p><strong>Rango Actual:</strong> <span id="profile-rank">Beginner Learner</span></p>
+                <p><strong>Puntos Totales:</strong> <span id="profile-points">0</span></p>
+                <p><strong>Módulos Completados:</strong> <span id="profile-modules">0</span></p>
+                <button onclick="hideProfile()">Cerrar Perfil</button>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
